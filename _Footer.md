@@ -1,1 +1,1 @@
-caddy-waf · [Documentation](https://www.caddy-waf.com) · [Discussions](https://github.com/fabriziosalmi/caddy-waf/discussions) · [Report a bug](https://github.com/fabriziosalmi/caddy-waf/issues/new) · Wiki checked against v0.4.14 on Caddy 2.11.4
+caddy-waf · [Documentation](https://www.caddy-waf.com) · [Discussions](https://github.com/fabriziosalmi/caddy-waf/discussions) · [Report a bug](https://github.com/fabriziosalmi/caddy-waf/issues/new) · Wiki checked against v0.4.16 on Caddy 2.11.6

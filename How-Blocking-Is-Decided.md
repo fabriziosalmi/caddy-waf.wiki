@@ -37,7 +37,7 @@ Omit the directive and the effective threshold is **5**:
 {"total_score": 7, "anomaly_threshold": 5, ...}
 ```
 
-The documentation records this precisely as `5 (Caddyfile) / 20 (Provision fallback)`: the Caddyfile loader initialises the field to 5 before parsing, and the 20 only applies when the value is zero or negative, which parsing a valid Caddyfile never produces. Worth knowing because 5 is low enough that a single rule scoring 5 or more, which is all of them, is over the line before the score means anything.
+Since v0.4.15 the Caddyfile and JSON (Provision) sources share one `defaultAnomalyThreshold = 5`, so the effective default is 5 everywhere; earlier builds initialised the Caddyfile to 5 but fell back to 20 for a JSON config that left the field at zero or negative. Worth knowing because 5 is low enough that a single rule scoring 5 or more, which is all of them, is over the line before the score means anything.
 
 ## `log` rules and the advisory score
 

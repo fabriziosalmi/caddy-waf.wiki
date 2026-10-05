@@ -4,7 +4,7 @@ A web application firewall that runs inside Caddy itself: regex rules compiled b
 
 The reference documentation is at [caddy-waf.com](https://www.caddy-waf.com), and it is thorough: the request lifecycle, every Caddyfile directive with its default, every JSON field, blocking precedence. This wiki does not repeat it. It covers the things that are only obvious after you have run the module: how to make it apply to your sites at all, why the anomaly threshold behaves differently from how it reads, and what the issue tracker has taught about each version.
 
-Everything on these pages was checked against **v0.4.14** on Caddy **2.11.4**, built with `xcaddy` and exercised with real requests.
+Everything on these pages was checked against **v0.4.16** on Caddy **2.11.6**, built with `xcaddy` and exercised with real requests.
 
 ## In this wiki
 

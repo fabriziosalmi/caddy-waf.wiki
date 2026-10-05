@@ -45,6 +45,8 @@ The loader begins by assigning defaults and only then parses tokens. With no tok
 | `block_countries` / `whitelist_countries` | disabled |
 | `block_asns` | disabled |
 
+(Current defaults differ from a couple of these: `redact_sensitive_data` is **on** by default since v0.4.15.)
+
 The reported symptom was "anomaly_threshold stuck on 5", which is how it looks in the log. The more serious consequence is that **geo blocking was silently off**, however it was configured.
 
 ## POST bodies arrived empty at the upstream
@@ -53,7 +55,7 @@ The reported symptom was "anomaly_threshold stuck on 5", which is how it looks i
 
 Phase 2 rules inspect the request body, so the module reads it. It then set `r.Body = http.NoBody`, so the request forwarded upstream carried the original `Content-Length` with no body behind it. Applications saw truncated or aborted requests, and only for POSTs, and only after installing the WAF.
 
-The body is now restored from the bytes already read. Verified on v0.4.14 through a reverse proxy to a server that reports what it received:
+The body is now restored from the bytes already read. Verified on v0.4.16 through a reverse proxy to a server that reports what it received:
 
 ```
 POST form (64 bytes)  ->  content-length=64 ricevuti=64
@@ -82,7 +84,7 @@ Two rules in the shipped set matched normal requests:
 
 Both were rewritten. `rce-commands-expanded` now requires an injection context (a shell metacharacter, a sensitive path, a fetched URL), and `idor-attacks` matches only UUIDs and hex digests in paths, scored 2 with `action: log`.
 
-Verified on v0.4.14 with the default threshold:
+Verified on v0.4.16 with the default threshold:
 
 ```
 GET /?id=12345      ->  200
@@ -110,7 +112,7 @@ A nil pointer dereference in the value extractor, reported while loading OWASP r
 
 ## Opt-in bundles that could not run
 
-**Audited and fixed through v0.4.14.** [#172](https://github.com/fabriziosalmi/caddy-waf/issues/172), [#161](https://github.com/fabriziosalmi/caddy-waf/issues/161), [#200](https://github.com/fabriziosalmi/caddy-waf/pull/200)
+**Audited and fixed through v0.4.16.** [#172](https://github.com/fabriziosalmi/caddy-waf/issues/172), [#161](https://github.com/fabriziosalmi/caddy-waf/issues/161), [#200](https://github.com/fabriziosalmi/caddy-waf/pull/200)
 
 Several files under `rules/` did not parse as JSON, and others used RE2-incompatible constructs (a backreference, a lookbehind, a repeat count above 1000) so the rule was inert. Bundles that could not be expressed in RE2 at all were retired rather than left broken. Details and the current verified state are in [The shipped rule sets](Rule-Sets).
 

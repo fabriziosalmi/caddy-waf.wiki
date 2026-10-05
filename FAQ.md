@@ -60,7 +60,7 @@ Yes. It appears in the Caddy module list and can be selected on the [Caddy downl
 
 Three ways, in increasing effort: the `/waf_metrics` JSON endpoint, the structured log (`log_json`, `log_path`), and the opt-in [dashboard](https://www.caddy-waf.com/dashboard). There are worked examples for [Prometheus](https://www.caddy-waf.com/prometheus) and for shipping the JSON log to ELK.
 
-Note that `redact_sensitive_data` is off by default, so the log can contain query parameters and header values as they arrived. Consider what that means before pointing it at shared storage.
+Since v0.4.15 `redact_sensitive_data` is **on by default**, so sensitive query parameters and header values are masked in the log. If you turn it off (`redact_sensitive_data off`), the log carries them as they arrived — consider what that means before pointing it at shared storage.
 
 ### Where do I ask something not covered here?
 
